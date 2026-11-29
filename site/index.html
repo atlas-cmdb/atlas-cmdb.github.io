@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Atlas CMDB</title>
+		<meta name="description" content="Atlas, an open configuration management database with an extension store." />
+		<link rel="icon" href="atlas-mark-light.svg" type="image/svg+xml" />
+		<style>
+			:root {
+				color-scheme: light dark;
+			}
+			body {
+				font: 16px/1.5 system-ui, sans-serif;
+				max-width: 46rem;
+				margin: 3rem auto;
+				padding: 0 1rem;
+				color: #1f2328;
+			}
+			header {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+			}
+			header img {
+				width: 2.5rem;
+				height: 2.5rem;
+			}
+			a {
+				color: #0969da;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			@media (prefers-color-scheme: dark) {
+				body {
+					background: #0d1117;
+					color: #e6edf3;
+				}
+				a {
+					color: #4493f8;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<picture>
+				<source srcset="atlas-mark-dark.svg" media="(prefers-color-scheme: dark)" />
+				<img src="atlas-mark-light.svg" alt="" />
+			</picture>
+			<h1>Atlas CMDB</h1>
+		</header>
+		<p>Atlas is a configuration management database with an extension store. This site is coming soon.</p>
+		<ul>
+			<li>
+				<a href="https://registry.atlas-cmdb.com/">Extension registry</a>: the signed index of
+				official extensions
+			</li>
+			<li>
+				<a href="https://registry.atlas-cmdb.com/device-templates/">Device library</a>: open hardware
+				templates for racks, devices and modules
+			</li>
+			<li><a href="https://github.com/atlas-cmdb">GitHub</a>: the SDK, extensions, agent and device templates</li>
+		</ul>
+	</body>
+</html>
