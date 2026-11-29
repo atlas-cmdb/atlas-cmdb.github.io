@@ -153,7 +153,7 @@
 	title="Every asset, and everything it depends on"
 	description="Servers, switches, applications and contracts live side by side, linked so you can see what is affected when something goes down."
 	points={[
-		'Relations between assets, shown as a dependency tree',
+		'Relations between assets: depends on, part of, contains',
 		'Notes and an event log on every asset',
 		'Custom fields per category, and scheduled work in the calendar'
 	]}
@@ -161,7 +161,7 @@
 	{#snippet media()}
 		<Screenshot
 			name="assets"
-			alt="An asset in Atlas with its fields and the assets it depends on."
+			alt="The servers category in Atlas, with the state of every server."
 			url="atlas.example.com/assets"
 		/>
 	{/snippet}
@@ -182,7 +182,7 @@
 	{#snippet media()}
 		<Screenshot
 			name="datacenter"
-			alt="A data centre room in Atlas with its racks and devices."
+			alt="Rack elevations in Atlas, with the front photo of every device."
 			url="atlas.example.com/datacenters"
 		/>
 	{/snippet}
