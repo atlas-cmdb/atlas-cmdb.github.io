@@ -6,7 +6,7 @@
 	import '#lib/styles/app.scss';
 	import Navbar from '#lib/components/shell/Navbar.svelte';
 	import Footer from '#lib/components/shell/Footer.svelte';
-	import { navigation } from '#lib/site.ts';
+	import { company, navigation } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -15,6 +15,7 @@
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<meta name="theme-color" content="#4db6ac" />
+	<meta name="author" content={company.name} />
 </svelte:head>
 
 <a class="skip-link" href="#main">Skip to content</a>

@@ -1,4 +1,11 @@
 // URLs and navigation of the site, defined once for the navbar, the pages and the footer.
+
+/** The company behind Atlas. */
+export const company = {
+	name: 'ProjectSource V.o.F.',
+	url: 'https://projectsource.nl'
+} as const;
+
 export const links = {
 	registry: 'https://registry.atlas-cmdb.com/',
 	deviceLibrary: 'https://registry.atlas-cmdb.com/device-templates/',

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Brand from '../branding/Brand.svelte';
 	import Container from '../layout/Container.svelte';
-	import { links } from '../../site';
+	import { company, links } from '../../site';
 
 	const groups = [
 		{
@@ -29,6 +29,7 @@
 			<div class="about">
 				<Brand href="/" size="1.5rem" />
 				<p>One place for your assets, racks and services, and everything that depends on them.</p>
+				<p class="maker">A solution by <a href={company.url}>{company.name}</a></p>
 			</div>
 			{#each groups as group (group.title)}
 				<nav aria-label={group.title}>
@@ -41,7 +42,7 @@
 				</nav>
 			{/each}
 		</div>
-		<p class="copyright">© {new Date().getFullYear()} Atlas CMDB</p>
+		<p class="copyright">© {new Date().getFullYear()} {company.name}</p>
 	</Container>
 </footer>
 
@@ -94,6 +95,14 @@
 		&:hover {
 			color: var(--color-text);
 		}
+	}
+
+	.maker a {
+		color: var(--color-text);
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+		text-underline-offset: 0.2em;
 	}
 
 	.copyright {
