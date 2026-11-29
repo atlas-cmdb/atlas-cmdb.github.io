@@ -17,9 +17,9 @@ export interface NavItem {
 }
 
 export const navigation: NavItem[] = [
-	{ label: 'Assets', href: '/#assets' },
+	{ label: 'Why Atlas', href: '/#problems' },
+	{ label: 'Inventory', href: '/#assets' },
 	{ label: 'Data centres', href: '/#datacenter' },
-	{ label: 'Extensions', href: '/#extensions' },
-	{ label: 'Resources', href: '/#resources' },
-	{ label: 'Registry', href: links.registry, external: true }
+	{ label: 'Integrations', href: '/#integrations' },
+	{ label: 'Security', href: '/#security' }
 ];

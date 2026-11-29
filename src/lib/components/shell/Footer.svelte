@@ -28,7 +28,7 @@
 		<div class="columns">
 			<div class="about">
 				<Brand href="/" size="1.5rem" />
-				<p>A configuration management database with an extension store.</p>
+				<p>One place for your assets, racks and services, and everything that depends on them.</p>
 			</div>
 			{#each groups as group (group.title)}
 				<nav aria-label={group.title}>

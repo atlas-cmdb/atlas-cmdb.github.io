@@ -4,7 +4,6 @@
 	import CardGrid from '#lib/components/display/CardGrid.svelte';
 	import Screenshot from '#lib/components/display/Screenshot.svelte';
 	import Stats from '#lib/components/display/Stats.svelte';
-	import Steps from '#lib/components/display/Steps.svelte';
 	import CallToAction from '#lib/components/layout/CallToAction.svelte';
 	import Hero from '#lib/components/layout/Hero.svelte';
 	import Section from '#lib/components/layout/Section.svelte';
@@ -19,100 +18,142 @@
 	}
 
 	const stats = [
-		{ value: '6,000+', label: 'device templates in the open library' },
-		{ value: '4', label: 'official extensions, more on the way' },
-		{ value: '0', label: 'inbound ports needed for the agent' },
-		{ value: '2', label: 'signatures on every extension' }
+		{ value: '1', label: 'place for your assets, racks and services' },
+		{ value: '6,000+', label: 'devices ready to place, with real sizes and photos' },
+		{ value: '4', label: 'ready-made integrations, switched on in a click' },
+		{ value: '0', label: 'firewall ports to open in your network' }
 	];
 
-	const features: Item[] = [
+	// What teams struggle with today (the title), and how Atlas takes it away (the description).
+	const problems: Item[] = [
 		{
-			icon: 'layers',
-			title: 'Your own data model',
+			icon: 'file-earmark-spreadsheet',
+			title: '"Is this spreadsheet still up to date?"',
 			description:
-				'Categories with the fields you need, from serial numbers to contract dates, nested as deep as your organisation.'
+				'Atlas replaces the spreadsheets, wiki pages and diagrams with one inventory that the whole team keeps current.'
 		},
 		{
-			icon: 'cloud-arrow-down',
-			title: 'Import in minutes',
+			icon: 'lightning-charge',
+			title: '"What goes down if we restart this?"',
 			description:
-				'Bring in assets, racks and devices from a spreadsheet. Atlas matches devices to the library and fills in the details.'
+				'Every asset shows what depends on it and what it is part of, so you see the impact before you make the change.'
+		},
+		{
+			icon: 'rulers',
+			title: '"Does this server even fit in that rack?"',
+			description:
+				'Plan rooms and racks with real devices: their height, depth and power are filled in for you.'
+		},
+		{
+			icon: 'clock-history',
+			title: '"Who changed this, and when?"',
+			description:
+				'Notes and an event log on every asset keep the history in one place, ready for the next audit.'
+		},
+		{
+			icon: 'plug',
+			title: '"The answer is in another tool."',
+			description:
+				'Tickets, hardware health and network scans come to the asset they are about, instead of living in separate systems.'
+		},
+		{
+			icon: 'people',
+			title: '"Only one colleague knows how this works."',
+			description:
+				'Knowledge lives in Atlas, not in one person\'s head, so the team keeps going when someone is away.'
+		}
+	];
+
+	const audiences: Item[] = [
+		{
+			icon: 'server',
+			title: 'IT operations',
+			description:
+				'Look up any server, switch or application in seconds, together with everything that depends on it.'
+		},
+		{
+			icon: 'building',
+			title: 'Data centre teams',
+			description:
+				'Know your free space and power per room and rack, and plan every install before you walk the floor.'
+		},
+		{
+			icon: 'headset',
+			title: 'Service desks',
+			description:
+				'See the tickets for an asset next to its details and history, so issues are solved the first time.'
+		},
+		{
+			icon: 'clipboard-check',
+			title: 'IT management',
+			description:
+				'An inventory you can trust for audits, budgets and contract renewals, with every organisation side by side.'
+		}
+	];
+
+	const capabilities: Item[] = [
+		{
+			icon: 'cloud-arrow-down',
+			title: 'Up and running in minutes',
+			description:
+				'Import what you have from a spreadsheet. Atlas matches your devices to its library and fills in the details.'
+		},
+		{
+			icon: 'layers',
+			title: 'Shaped to your organisation',
+			description:
+				'Categories with the fields you need, from serial numbers to contract end dates, without a consultant.'
+		},
+		{
+			icon: 'calendar-check',
+			title: 'Maintenance in the calendar',
+			description:
+				'Plan work on your assets in a shared calendar, so everyone knows what is happening and when.'
 		},
 		{
 			icon: 'boxes',
-			title: 'Organisations and roles',
+			title: 'Several organisations, one Atlas',
 			description:
-				'Run several organisations side by side, each with its own members, roles and extensions.'
+				'Run departments or customers side by side, each with its own members, roles and integrations.'
+		},
+		{
+			icon: 'robot',
+			title: 'Ready for AI assistants',
+			description:
+				'Ask your AI assistant about your infrastructure: every organisation gets its own MCP server.'
 		},
 		{
 			icon: 'code-slash',
-			title: 'REST API and MCP',
+			title: 'Open to your own tools',
 			description:
-				'An OpenAPI-documented REST API with scoped credentials, and an MCP server per organisation for AI assistants.'
-		},
+				'A documented REST API with scoped access keys connects Atlas to your scripts and systems.'
+		}
+	];
+
+	const trust: Item[] = [
 		{
 			icon: 'shield-check',
-			title: 'Least privilege',
+			title: 'Integrations get only what they need',
 			description:
-				'Extensions never touch the database: every call goes through Atlas, limited to what both the extension and the user may do.'
+				'An administrator approves what each integration may see and do. It never touches your database directly.'
 		},
 		{
-			icon: 'broadcast',
-			title: 'Reaches your network',
+			icon: 'lock',
+			title: 'Nothing opens your firewall',
 			description:
-				'A small agent runs scans and BMC requests next to your devices, under a local policy you control.'
-		}
-	];
-
-	const steps: Item[] = [
+				'A small agent works inside your network and only connects outwards. Your local policy has the final say.'
+		},
+		{
+			icon: 'person-workspace',
+			title: 'The right access for everyone',
+			description:
+				'Roles per organisation decide who can view, edit or manage, from the service desk to the auditor.'
+		},
 		{
 			icon: 'box-seam',
-			title: 'Install from the registry',
+			title: 'Verified updates, easy rollback',
 			description:
-				'Pick an extension in the store. Its package is signed by the publisher and listed in a signed index; an admin approves what it may access.'
-		},
-		{
-			icon: 'layers',
-			title: 'It runs on its own',
-			description:
-				'Each extension runs in its own container, on Docker or Kubernetes, and only reaches the hosts its settings allow.'
-		},
-		{
-			icon: 'broadcast',
-			title: 'The agent does the legwork',
-			description:
-				'Jobs that need your network go to the Atlas agent there. It only connects outwards, and its local policy has the final say.'
-		}
-	];
-
-	const resources: (Item & { href: string; meta: string })[] = [
-		{
-			icon: 'box-seam',
-			title: 'Extension registry',
-			description: 'The signed index of official extensions that Atlas installs from.',
-			href: links.registry,
-			meta: 'registry.atlas-cmdb.com'
-		},
-		{
-			icon: 'diagram-3',
-			title: 'Device library',
-			description: 'Open hardware templates for racks, devices and modules, with images.',
-			href: links.deviceLibrary,
-			meta: '/device-templates'
-		},
-		{
-			icon: 'code-slash',
-			title: 'Extension SDK',
-			description: 'Build, sign and test your own Atlas extensions in TypeScript.',
-			href: links.extensionSdk,
-			meta: 'atlas-cmdb/extension-sdk'
-		},
-		{
-			icon: 'broadcast',
-			title: 'Atlas agent',
-			description: 'The Go agent that runs jobs in your network on behalf of extensions.',
-			href: links.agent,
-			meta: 'atlas-cmdb/agent'
+				'Every integration is signed before it is installed. Updates arrive on their own and roll back in one step.'
 		}
 	];
 </script>
@@ -121,19 +162,19 @@
 	<title>Atlas CMDB: know what you run, where it runs</title>
 	<meta
 		name="description"
-		content="Atlas, available soon, is a configuration management database for assets, data centres and the services that run on them, extended with installable extensions."
+		content="Atlas, available soon, brings your assets, racks and services together in one place, shows what depends on what, and connects the tools your team already uses."
 	/>
 </svelte:head>
 
 <Hero
 	status="Available soon"
-	eyebrow="Configuration management database"
+	eyebrow="For IT and data centre teams"
 	title="Know what you run, where it runs."
-	lead="Atlas keeps your assets, racks and services in one place, shows how they depend on each other, and grows with extensions you install from a signed registry."
+	lead="Atlas brings your assets, racks and services together in one place and shows how they depend on each other, so your team plans changes with confidence instead of guesswork."
 >
 	{#snippet actions()}
-		<Button href="#assets" iconEnd="arrow-right">See how it works</Button>
-		<Button href={links.registry} variant="secondary" icon="box-seam">Browse extensions</Button>
+		<Button href="#problems" iconEnd="arrow-right">See what Atlas solves</Button>
+		<Button href="#audiences" variant="secondary" icon="people">Who it is for</Button>
 	{/snippet}
 	{#snippet media()}
 		<Screenshot
@@ -148,15 +189,28 @@
 	{/snippet}
 </Hero>
 
+<Section
+	id="problems"
+	eyebrow="Sound familiar?"
+	title="The questions Atlas answers"
+	description="Every infrastructure team knows them. With Atlas, the answer is one search away."
+>
+	<CardGrid>
+		{#each problems as problem (problem.title)}
+			<Card {...problem} />
+		{/each}
+	</CardGrid>
+</Section>
+
 <Spotlight
 	id="assets"
-	eyebrow="Assets"
-	title="Every asset, and everything it depends on"
-	description="Servers, switches, applications and contracts live side by side, linked so you can see what is affected when something goes down."
+	eyebrow="One source of truth"
+	title="Everything you run, and everything it depends on"
+	description="Servers, switches, applications and contracts live side by side and are linked to each other. When something goes down, you see straight away what is affected."
 	points={[
+		'Bring your existing spreadsheets in within minutes',
 		'Relations between assets: depends on, part of, contains',
-		'Notes and an event log on every asset',
-		'Custom fields per category, and scheduled work in the calendar'
+		'Notes and an event log on every asset'
 	]}
 >
 	{#snippet media()}
@@ -171,11 +225,11 @@
 <Spotlight
 	id="datacenter"
 	eyebrow="Data centres"
-	title="Your racks, unit by unit"
-	description="Plan rooms and racks with real devices: pick them from an open library of more than 6,000 templates, complete with front and rear photos."
+	title="Plan racks without walking the floor"
+	description="See every room and rack unit by unit, with the real devices in them. Choose hardware from a library of more than 6,000 models and know it fits before it arrives."
 	points={[
 		'Rack elevations and a 3D view of the room',
-		'Height, depth, ports and power filled in from the template',
+		'Height, depth, ports and power filled in for you',
 		'Power planning per rack and PDU'
 	]}
 	reverse
@@ -190,67 +244,71 @@
 </Spotlight>
 
 <Spotlight
-	id="extensions"
-	eyebrow="Extensions"
-	title="Add what you need from the store"
-	description="Connect Zammad tickets, read BMCs over Redfish, scan your network or manage IP addresses. Each integration is an extension you switch on per organisation."
+	id="integrations"
+	eyebrow="Integrations"
+	title="Works with the tools you already use"
+	description="Link Zammad tickets to your assets, read hardware health from your servers, discover what is on your network and keep track of your IP addresses. Switch on what you need, per organisation."
 	points={[
-		'Signed by its publisher and by the registry',
-		'Patch and minor updates install themselves, with one-step rollback',
-		'Build your own with the open-source SDK'
+		'Ready-made integrations, switched on in a click',
+		'Updates install themselves, with one-step rollback',
+		'Reaches your network without opening a single port'
 	]}
 >
 	{#snippet media()}
 		<Screenshot
 			name="extensions"
-			alt="The extension store in Atlas, listing the official extensions."
+			alt="The integrations store in Atlas, listing the available integrations."
 			url="atlas.example.com/settings/extensions"
 		/>
 	{/snippet}
 </Spotlight>
 
 <Section
-	id="features"
-	eyebrow="Features"
-	title="Built for the people who run the infrastructure"
-	description="Everything a team needs to keep its inventory right, without a consultant to set it up."
+	id="audiences"
+	eyebrow="Who it is for"
+	title="One inventory, every team"
+	description="Operations, facilities, the service desk and management finally work from the same information."
+	tinted
 >
-	<CardGrid>
-		{#each features as feature (feature.title)}
-			<Card {...feature} />
+	<CardGrid minCardWidth="14rem">
+		{#each audiences as audience (audience.title)}
+			<Card {...audience} />
 		{/each}
 	</CardGrid>
 </Section>
 
 <Section
-	id="how-it-works"
-	eyebrow="How extensions work"
-	title="Safe to install, by design"
-	description="Third-party code never runs inside Atlas, and never sees more than it was granted."
-	tinted
+	id="features"
+	eyebrow="Everything included"
+	title="Built for the people who run the infrastructure"
+	description="Simple to start with, and it grows with your organisation."
 >
-	<Steps items={steps} />
+	<CardGrid>
+		{#each capabilities as capability (capability.title)}
+			<Card {...capability} />
+		{/each}
+	</CardGrid>
 </Section>
 
 <Section
-	id="resources"
-	eyebrow="Resources"
-	title="Open where it matters"
-	description="The registry, the device library and the tools to build extensions are public."
+	id="security"
+	eyebrow="Security"
+	title="Safe for your network, by design"
+	description="Your infrastructure data is sensitive. Atlas treats it that way."
 >
 	<CardGrid minCardWidth="14rem">
-		{#each resources as resource (resource.title)}
-			<Card {...resource} />
+		{#each trust as item (item.title)}
+			<Card {...item} />
 		{/each}
 	</CardGrid>
 </Section>
 
 <CallToAction
 	title="Atlas is available soon"
-	description="We are putting the finishing touches on Atlas itself. The registry, the device library, the SDK and the agent are public today, so you can start building extensions now."
+	description="We are putting the finishing touches on Atlas. Follow us on GitHub to hear first when it is ready."
 >
 	{#snippet actions()}
-		<Button href={links.registry} iconEnd="arrow-right">Explore the registry</Button>
-		<Button href={links.extensionSdk} variant="secondary" icon="github">Extension SDK</Button>
+		<Button href={links.github} icon="github">Follow Atlas on GitHub</Button>
+		<Button href="#problems" variant="secondary" iconEnd="arrow-right">What Atlas solves</Button>
 	{/snippet}
 </CallToAction>
