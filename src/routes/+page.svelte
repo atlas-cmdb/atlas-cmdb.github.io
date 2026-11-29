@@ -121,11 +121,12 @@
 	<title>Atlas CMDB: know what you run, where it runs</title>
 	<meta
 		name="description"
-		content="Atlas is a configuration management database for assets, data centres and the services that run on them, extended with installable extensions."
+		content="Atlas, available soon, is a configuration management database for assets, data centres and the services that run on them, extended with installable extensions."
 	/>
 </svelte:head>
 
 <Hero
+	status="Available soon"
 	eyebrow="Configuration management database"
 	title="Know what you run, where it runs."
 	lead="Atlas keeps your assets, racks and services in one place, shows how they depend on each other, and grows with extensions you install from a signed registry."
@@ -245,8 +246,8 @@
 </Section>
 
 <CallToAction
-	title="Build on Atlas"
-	description="Browse the extensions in the registry, or write your own with the SDK and publish it for every Atlas instance."
+	title="Atlas is available soon"
+	description="We are putting the finishing touches on Atlas itself. The registry, the device library, the SDK and the agent are public today, so you can start building extensions now."
 >
 	{#snippet actions()}
 		<Button href={links.registry} iconEnd="arrow-right">Explore the registry</Button>

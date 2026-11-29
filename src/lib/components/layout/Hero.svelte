@@ -3,6 +3,8 @@
 	import Container from './Container.svelte';
 
 	interface Props {
+		/** Where the product stands, e.g. "Available soon": a pill with a pulsing dot before the eyebrow. */
+		status?: string;
 		eyebrow?: string;
 		title: string;
 		lead: string;
@@ -14,14 +16,19 @@
 		footer?: Snippet;
 	}
 
-	let { eyebrow, title, lead, actions, media, footer }: Props = $props();
+	let { status, eyebrow, title, lead, actions, media, footer }: Props = $props();
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
 	<Container>
 		<div class={['layout', media && 'with-media']}>
 			<div class="content">
-				{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
+				{#if status || eyebrow}
+					<div class="badges">
+						{#if status}<p class="status"><span class="dot" aria-hidden="true"></span>{status}</p>{/if}
+						{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
+					</div>
+				{/if}
 				<h1 id="hero-title">{title}</h1>
 				<p class="lead">{lead}</p>
 				{#if actions}
@@ -101,6 +108,51 @@
 		justify-items: start;
 		gap: var(--space-6);
 		max-inline-size: 40rem;
+	}
+
+	.badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-1) var(--space-3);
+		border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+		border-radius: var(--radius-pill);
+		background: color-mix(in oklab, var(--color-accent) 14%, transparent);
+		color: color-mix(in oklab, var(--color-accent) 70%, var(--color-text));
+		font-size: var(--font-size-small);
+		font-weight: 600;
+	}
+
+	.dot {
+		position: relative;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background: inherit;
+			@include motion {
+				animation: pulse 2s var(--ease-out) infinite;
+			}
+		}
+	}
+
+	@keyframes pulse {
+		to {
+			scale: 2.6;
+			opacity: 0;
+		}
 	}
 
 	.eyebrow {
