@@ -17,8 +17,9 @@ export interface NavItem {
 }
 
 export const navigation: NavItem[] = [
-	{ label: 'Features', href: '/#features' },
+	{ label: 'Assets', href: '/#assets' },
+	{ label: 'Data centres', href: '/#datacenter' },
+	{ label: 'Extensions', href: '/#extensions' },
 	{ label: 'Resources', href: '/#resources' },
-	{ label: 'Registry', href: links.registry, external: true },
-	{ label: 'Device library', href: links.deviceLibrary, external: true }
+	{ label: 'Registry', href: links.registry, external: true }
 ];

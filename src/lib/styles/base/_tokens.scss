@@ -3,8 +3,17 @@
 @use 'sass:map';
 @use '../config';
 
+// Without JavaScript the system setting applies; with it, src/app.html sets data-theme before the
+// first paint and the toggle in the navbar changes it.
 :root {
 	color-scheme: light dark;
+
+	&[data-theme='light'] {
+		color-scheme: light;
+	}
+	&[data-theme='dark'] {
+		color-scheme: dark;
+	}
 
 	--color-primary: #{config.$primary-color};
 	--color-accent: #{config.$accent-color};

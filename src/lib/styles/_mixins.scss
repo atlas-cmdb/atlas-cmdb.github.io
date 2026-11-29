@@ -35,3 +35,27 @@
 		@content;
 	}
 }
+
+/// Styles for the dark theme only, inside a component's scoped styles: the theme the toggle set,
+/// or the system's when no script ran. Most styles need none of this: the colour tokens switch
+/// with light-dark() on their own.
+@mixin dark {
+	:global(:root[data-theme='dark']) & {
+		@content;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme])) & {
+			@content;
+		}
+	}
+}
+
+/// Hides an element visually but keeps it for screen readers.
+@mixin visually-hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
