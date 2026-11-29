@@ -1,0 +1,49 @@
+// Site theme configuration, in the style of client-lib's `_config.scss`: every value can be
+// overridden with `@use 'config' with (...)`. Components read the CSS custom properties that
+// `base/_tokens.scss` derives from these, never these variables directly.
+
+// Atlas brand (the app uses the same primary colour in src/lib/client/styles/theme.scss).
+$primary-color: #4db6ac !default;
+$accent-color: #6633ee !default;
+
+$font-family-base:
+	'Poppins',
+	system-ui,
+	-apple-system,
+	'Segoe UI',
+	sans-serif !default;
+$font-family-code:
+	ui-monospace,
+	SFMono-Regular,
+	Menlo,
+	Consolas,
+	monospace !default;
+
+$light-background-page: #f6f7f8 !default;
+$light-background-surface: #ffffff !default;
+$light-text-primary: #16191d !default;
+$light-text-secondary: #4b5563 !default;
+$light-border: #e3e6ea !default;
+
+$dark-background-page: #0b0d10 !default;
+$dark-background-surface: #14171c !default;
+$dark-text-primary: #e8eaed !default;
+$dark-text-secondary: #a3aab5 !default;
+$dark-border: #262b33 !default;
+
+$content-width: 72rem !default;
+$content-width-narrow: 46rem !default;
+
+$breakpoints: (
+	'sm': 576px,
+	'md': 768px,
+	'lg': 992px,
+	'xl': 1200px
+) !default;
+
+$radii: (
+	'sm': 0.375rem,
+	'md': 0.625rem,
+	'lg': 1rem,
+	'pill': 999px
+) !default;

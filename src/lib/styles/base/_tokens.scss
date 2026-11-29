@@ -1,0 +1,57 @@
+// Design tokens as CSS custom properties. Light and dark come from one declaration each with
+// `light-dark()`, following the visitor's system setting (`color-scheme`).
+@use 'sass:map';
+@use '../config';
+
+:root {
+	color-scheme: light dark;
+
+	--color-primary: #{config.$primary-color};
+	--color-accent: #{config.$accent-color};
+	--color-primary-soft: color-mix(in oklab, var(--color-primary) 14%, transparent);
+	--color-primary-strong: color-mix(in oklab, var(--color-primary) 78%, var(--color-text));
+	--color-on-primary: #06201d;
+
+	--color-page: light-dark(#{config.$light-background-page}, #{config.$dark-background-page});
+	--color-surface: light-dark(
+		#{config.$light-background-surface},
+		#{config.$dark-background-surface}
+	);
+	--color-text: light-dark(#{config.$light-text-primary}, #{config.$dark-text-primary});
+	--color-text-secondary: light-dark(
+		#{config.$light-text-secondary},
+		#{config.$dark-text-secondary}
+	);
+	--color-border: light-dark(#{config.$light-border}, #{config.$dark-border});
+
+	--font-family-base: #{config.$font-family-base};
+	--font-family-code: #{config.$font-family-code};
+
+	// Fluid type: grows with the viewport between the two bounds.
+	--font-size-body: 1rem;
+	--font-size-small: 0.875rem;
+	--font-size-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+	--font-size-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+	--font-size-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+	--font-size-h3: 1.125rem;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-12: 3rem;
+	--space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+
+	--content-width: #{config.$content-width};
+	--content-width-narrow: #{config.$content-width-narrow};
+
+	@each $name, $value in config.$radii {
+		--radius-#{$name}: #{$value};
+	}
+
+	--shadow-raised: 0 1px 2px light-dark(rgb(16 24 40 / 6%), rgb(0 0 0 / 40%)),
+		0 8px 24px -8px light-dark(rgb(16 24 40 / 12%), rgb(0 0 0 / 60%));
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

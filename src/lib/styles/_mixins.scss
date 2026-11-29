@@ -1,0 +1,37 @@
+// Mixins for component styles (`<style lang="scss">` with `@use 'mixins' as *;`). This file emits
+// no CSS of its own, so components can use it without duplicating rules.
+@use 'sass:map';
+@use 'config';
+
+/// Styles from a breakpoint up (mobile first), like client-lib's `min-width`.
+/// @example scss - @include min-width(md) { grid-template-columns: 1fr 1fr; }
+@mixin min-width($breakpoint) {
+	@if not map.has-key(config.$breakpoints, $breakpoint) {
+		@error "Unknown breakpoint '#{$breakpoint}'; use one of #{map.keys(config.$breakpoints)}.";
+	}
+	@media (min-width: map.get(config.$breakpoints, $breakpoint)) {
+		@content;
+	}
+}
+
+/// The keyboard focus ring, shared by every interactive element.
+@mixin focus-ring {
+	&:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
+	}
+}
+
+/// A raised surface: cards, the navbar.
+@mixin surface {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+/// Motion only for visitors who did not ask for less.
+@mixin motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}

@@ -1,38 +1,43 @@
 <script lang="ts">
+	import '@fontsource/poppins/400.css';
+	import '@fontsource/poppins/500.css';
+	import '@fontsource/poppins/600.css';
+	import '@fontsource/poppins/700.css';
+	import '#lib/styles/app.scss';
+	import Navbar from '#lib/components/shell/Navbar.svelte';
+	import Footer from '#lib/components/shell/Footer.svelte';
+	import { navigation } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href="/atlas-mark-light.svg" type="image/svg+xml" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<meta name="theme-color" content="#4db6ac" />
 </svelte:head>
 
-{@render children()}
+<a class="skip-link" href="#main">Skip to content</a>
+<Navbar items={navigation} />
+<main id="main">
+	{@render children()}
+</main>
+<Footer />
 
-<style>
-	:global(:root) {
-		color-scheme: light dark;
-	}
-	:global(body) {
-		font:
-			16px/1.5 system-ui,
-			sans-serif;
-		max-width: 46rem;
-		margin: 3rem auto;
-		padding: 0 1rem;
-		color: #1f2328;
-	}
-	:global(a) {
-		color: #0969da;
-	}
-	@media (prefers-color-scheme: dark) {
-		:global(body) {
-			background: #0d1117;
-			color: #e6edf3;
-		}
-		:global(a) {
-			color: #4493f8;
+<style lang="scss">
+	.skip-link {
+		position: absolute;
+		inset-inline-start: var(--space-4);
+		inset-block-start: var(--space-2);
+		z-index: 20;
+		padding: var(--space-2) var(--space-4);
+		border-radius: var(--radius-pill);
+		background: var(--color-primary);
+		color: var(--color-on-primary);
+		translate: 0 -200%;
+
+		&:focus-visible {
+			translate: 0;
 		}
 	}
 </style>
