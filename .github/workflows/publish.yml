@@ -1,6 +1,7 @@
 name: publish
 
-# Deploys site/ to Pages at https://atlas-cmdb.com (the organisation site).
+# Builds the SvelteKit site (adapter-static) and deploys build/ to Pages at https://atlas-cmdb.com
+# (the organisation site).
 on:
   push:
     branches: [main]
@@ -23,8 +24,13 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
-        with: { path: site }
+        with: { path: build }
       - id: deploy
         uses: actions/deploy-pages@v4
