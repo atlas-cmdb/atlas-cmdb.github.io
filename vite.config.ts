@@ -1,7 +1,6 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -23,8 +22,8 @@ export default defineConfig({
 	css: {
 		preprocessorOptions: {
 			scss: {
-				// Components write `@use 'mixins' as *;` (src/lib/styles).
-				loadPaths: [fileURLToPath(new URL('./src/lib/styles', import.meta.url))]
+				// Components write `@use 'mixins' as *;`. Relative to the project root, where Vite runs.
+				loadPaths: ['src/lib/styles']
 			}
 		}
 	}
