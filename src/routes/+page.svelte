@@ -162,7 +162,7 @@
 <Seo
 	title="Atlas CMDB: know what you run, where it runs"
 	heading="Know what you run, where it runs"
-	description="Atlas, available soon, brings your assets, racks and services together in one place, shows what depends on what, and connects the tools your team already uses."
+	description="Your assets, racks and services in one place, and what depends on what. Atlas is available soon."
 	path="/"
 />
 

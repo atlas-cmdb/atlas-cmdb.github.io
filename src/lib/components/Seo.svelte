@@ -7,8 +7,8 @@
 	import { origin } from '#lib/site.ts';
 
 	const images = {
-		site: 'Atlas: know what you run, where it runs. Next to it the overview of an inventory in Atlas.',
-		docs: 'Atlas documentation: how Atlas works. Next to it the list of services in Atlas.'
+		site: 'Atlas: know what you run, where it runs. A button says: see what it does. Next to it the overview of an inventory in Atlas.',
+		docs: 'Atlas documentation: how Atlas works. A button says: read the docs. Next to it the list of services in Atlas.'
 	};
 
 	interface Props {
@@ -16,6 +16,7 @@
 		title: string;
 		/** For link previews, which show the name of the site apart from the title. */
 		heading?: string;
+		/** At most 125 characters: link previews cut off the rest. */
 		description: string;
 		/** The path of the page, with the slash at the end. */
 		path: string;
