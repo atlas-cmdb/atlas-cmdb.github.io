@@ -13,11 +13,15 @@ A category describes a kind of asset. Its fields appear on every asset in it, an
 3. Choose the parent under **Part of**, or *None* for the top level.
 4. Choose **Add Category**.
 
+![The Add Category window with name, description, state and Part of](docs-new-category "The window for a new category.")
+
 To rearrange the tree, drag a category. Drop it on the middle of another one to put it inside, or on the edge to place it before or after.
 
 ## Add fields
 
 Open the category, choose **⋮ → Settings**, and go to the **Fields** tab. Click a field to change or delete it, and use the arrows to reorder.
+
+![Category settings with the Fields tab open and a list of fields](docs-fields "The **Fields** tab (1) with **Add field** (2).")
 
 | For | Field types |
 | --- | --- |

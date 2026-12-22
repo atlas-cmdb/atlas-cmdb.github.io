@@ -20,13 +20,17 @@ Everyone in an organisation has one role.
 | Restore or permanently delete | | | Yes |
 | Manage members, teams, tokens and extensions | | | Yes |
 
-An **instance administrator** runs the whole Atlas server and isn't a role in an organisation. See [instance administration](/docs/instance-administration/).
+An **instance administrator** runs the whole Atlas server and isn't a role in an organisation.
+
+![The settings of an organisation on the Details tab](docs-settings "Managers find almost everything under **Settings** (1): in the tabs (2), and on **Details** the pages for teams, tags, rules and webhooks (3).")
 
 ## Add a member
 
 1. Ask the person to sign in to Atlas once, so their account exists.
 2. Go to **Settings → Members** and choose **Add member**.
 3. Choose their role. The default is Viewer.
+
+![The Members tab with five members and their roles](docs-members "The **Members** tab (1), **Compare roles** (2) and **Add member** (3).")
 
 An organisation always keeps at least one Manager. Make someone else Manager before you step down.
 
@@ -35,6 +39,8 @@ Members with the badge **Identity provider** got their role from your sign-in sy
 ## Access to one category
 
 Give a member or team the Editor or Manager role on a single category in its **Settings → Access**. It also covers the categories below it.
+
+![The Access tab in the settings of a category](docs-access "The **Access** tab (1). Choose a member or team and a role, then **Give role** (2).")
 
 A category role only adds rights: the strongest role counts. Work that spans the organisation, such as imports, bulk edits and the calendar, still needs the organisation role. To move an asset, someone needs the role on both categories.
 

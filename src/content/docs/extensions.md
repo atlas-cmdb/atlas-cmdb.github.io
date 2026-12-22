@@ -40,7 +40,7 @@ This is for instance administrators, under **Admin dashboard → Extensions**.
 - **Roll back** returns to the previous version and turns automatic updates off.
 - **Registries** lets you add a source of your own.
 
-Some extensions run in a container and need the [extension runner](/docs/installation/#run-extensions).
+Some extensions run in a container and need the extension runner on the server.
 
 ## Build your own
 

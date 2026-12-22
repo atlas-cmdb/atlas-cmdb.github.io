@@ -6,6 +6,8 @@ keywords: admin dashboard administrator create organisation organization delete 
 
 An instance administrator looks after the whole Atlas server. Open **Admin dashboard** in the top bar; only administrators see it.
 
+![The Instance administration page](docs-admin "**Extensions** (1), **Add Organization** (2) and **Users & access** (3).")
+
 ## Add an organisation
 
 1. Choose **Add Organization**.

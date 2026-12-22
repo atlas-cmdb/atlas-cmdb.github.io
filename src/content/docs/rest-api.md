@@ -22,6 +22,8 @@ You need the Manager role.
 4. Set when it expires: 1 to 365 days, 90 by default.
 5. Copy the token. Atlas shows it only once.
 
+![The API tokens tab with one token](docs-tokens "The **API tokens** tab (1) and **Add API token** (2).")
+
 > [!WARNING]
 > Treat a token like a password. If it leaks, choose **Revoke credential**. **Rotate credential** replaces it with a new one that is valid for 90 days.
 

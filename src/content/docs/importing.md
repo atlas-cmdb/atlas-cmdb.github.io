@@ -14,6 +14,8 @@ You need the Editor or Manager role for the whole organisation.
 4. Look through the preview. It shows what will be added and updated, and any errors.
 5. Choose **Import assets**. The button shows how many.
 
+![The Import assets page with a template to download and a place to upload a file](docs-import "**Import assets** in the sidebar (1), **Download template** (2) and **Check file** (3).")
+
 > [!NOTE]
 > An import is all or nothing. While one row has an error, nothing is imported. Correct the file and check it again.
 

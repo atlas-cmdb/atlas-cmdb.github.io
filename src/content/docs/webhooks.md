@@ -16,6 +16,8 @@ You need the Manager role.
 4. Pick the events, and narrow them down by category, criticality or environment if you like.
 5. Choose **Register webhook**.
 
+![The form to register a webhook, with the events to choose from](docs-webhooks "The form for a new webhook.")
+
 ## Check the signature
 
 Each request has an `X-Atlas-Signature` header:

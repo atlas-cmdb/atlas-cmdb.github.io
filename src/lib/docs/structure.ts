@@ -42,13 +42,6 @@ export const structure: Structure[] = [
 		pages: ['extensions', 'agents', 'rest-api', 'webhooks', 'ai-assistants']
 	},
 	{
-		id: 'hosting',
-		title: 'Installing and running',
-		description: 'Deploy Atlas and keep it healthy.',
-		icon: 'server',
-		pages: ['installation', 'kubernetes', 'configuration', 'instance-administration']
-	},
-	{
 		id: 'help',
 		title: 'Help',
 		description: 'Quick answers and the words Atlas uses.',

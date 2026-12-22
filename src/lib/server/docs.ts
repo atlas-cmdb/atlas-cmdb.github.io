@@ -1,5 +1,6 @@
 // Reads the Markdown pages in src/content/docs at build time. Only prerendering runs this: visitors
 // get HTML, and neither the Markdown nor its parser is shipped to the browser.
+import { existsSync, readFileSync } from 'node:fs';
 import { Marked, type Tokens } from 'marked';
 import { structure } from '#lib/docs/structure.ts';
 import type { DocGroup, DocHeading, DocLink, SearchEntry } from '#lib/docs/types.ts';
@@ -25,6 +26,7 @@ const escapeHtml = (text: string) =>
 
 const plainText = (html: string) =>
 	html
+		.replace(/<figure.*?<\/figure>/gs, '')
 		.replace(/<button.*?<\/button>/gs, '')
 		.replace(/<\/?(?:code|strong|em|a)\b[^>]*>/g, '')
 		.replace(/<[^>]+>/g, ' ')
@@ -42,6 +44,19 @@ const slugify = (text: string) =>
 		.replace(/[^\p{L}\p{N}]+/gu, '-')
 		.replace(/^-|-$/g, '');
 
+/** The size of a lossy WebP (what cwebp makes), so the page keeps room for it while it loads. */
+function screenshotSize(slug: string, name: string, theme: string) {
+	const file = `static/screenshots/${name}-${theme}.webp`;
+	if (!existsSync(file)) throw new Error(`docs: ${slug}.md shows ${file}, which does not exist`);
+	const data = readFileSync(file);
+	if (data.toString('latin1', 12, 16) !== 'VP8 ')
+		throw new Error(`docs: ${file} is not a lossy WebP; convert it with cwebp`);
+	return { width: data.readUInt16LE(26) & 0x3fff, height: data.readUInt16LE(28) & 0x3fff };
+}
+
+/** Screenshots are taken at 1.25 device pixels per CSS pixel. */
+const SCREENSHOT_SCALE = 1.25;
+
 function parse(slug: string, source: string): Doc {
 	const match = /^---\n(.*?)\n---\n(.*)$/s.exec(source.replace(/\r\n/g, '\n'));
 	if (!match) throw new Error(`docs: ${slug}.md has no frontmatter`);
@@ -56,7 +71,7 @@ function parse(slug: string, source: string): Doc {
 
 	const headings: DocHeading[] = [];
 	const used = new Set<string>();
-	const marked = new Marked({
+	const marked: Marked = new Marked({
 		renderer: {
 			heading({ tokens, depth }) {
 				if (depth !== 2 && depth !== 3)
@@ -82,6 +97,24 @@ function parse(slug: string, source: string): Doc {
 			},
 			code({ text }) {
 				return `<div class="code"><pre tabindex="0"><code>${escapeHtml(text)}</code></pre><button type="button" class="copy" data-copy>Copy</button></div>\n`;
+			},
+			// ![alt](name "caption"): static/screenshots/<name>-light.webp and -dark.webp. The styles show
+			// the one that fits the theme, and the browser only loads that one.
+			image({ href: name, title, text }) {
+				if (!text) throw new Error(`docs: ${slug}.md needs a description for ${name}`);
+				const themes = ['light', 'dark'].map((theme) => {
+					const { width, height } = screenshotSize(slug, name, theme);
+					const src = `/screenshots/${name}-${theme}.webp`;
+					const size = [width, height].map((px) => Math.round(px / SCREENSHOT_SCALE));
+					return `<a class="${theme}" href="${src}"><img src="${src}" alt="${escapeHtml(text)}" width="${size[0]}" height="${size[1]}" loading="lazy" decoding="async"></a>`;
+				});
+				const caption = title ? `<figcaption>${marked.parseInline(title)}</figcaption>` : '';
+				return `<figure class="screenshot">${themes.join('')}${caption}</figure>\n`;
+			},
+			// A screenshot on its own is not a paragraph.
+			paragraph({ tokens }) {
+				const html = this.parser.parseInline(tokens);
+				return tokens.length === 1 && tokens[0].type === 'image' ? html : `<p>${html}</p>\n`;
 			},
 			// > [!NOTE], [!TIP] and [!WARNING], as on GitHub.
 			blockquote({ tokens }) {

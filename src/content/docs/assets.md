@@ -14,6 +14,8 @@ To move an asset, drag it onto another category in the sidebar.
 
 ## The asset page
 
+![The page of the server db-01 on the Details tab](docs-asset "The page of an asset: tabs (1), state (2), menu (3) and critical data (4).")
+
 | Tab | What it holds |
 | --- | --- |
 | **Details** | General information, critical data, tags, the category's fields and the sources that report this asset |
@@ -51,11 +53,15 @@ Tags group assets across categories. A Manager creates them in **Settings → De
 
 **Activity** shows who changed what, and the source: a person, an import, the API or an extension. The history is for reading. To undo a mistake, change the value back; only a [bulk edit](/docs/bulk-edit-and-duplicates/) can be undone in one step.
 
+![The Activity tab with an overview and the change history](docs-activity "Choose **Details** next to a change to see the values before and after.")
+
 ## Remove an asset
 
 Removing takes two steps, so nothing disappears by accident.
 
 1. An Editor chooses **⋮ → Request removal**. The asset is hidden from the inventory.
 2. A Manager opens **Settings → Details → Review deleted items** and chooses **Recover item** or **Delete item**.
+
+![The menu of an asset with Request removal](docs-asset-menu "**Request removal** (2) is in the menu (1) at the top right.")
 
 A recovered asset comes back as *Inactive*. Deleting is permanent.

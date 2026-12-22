@@ -301,6 +301,31 @@
 		}
 	}
 
+	// The screenshot that fits the theme. The `dark` mixin needs a scoped element, which these aren't.
+	@mixin dark-screenshot {
+		.prose .screenshot a.light {
+			display: none;
+		}
+
+		.prose .screenshot a.dark {
+			display: block;
+		}
+	}
+
+	:global(:root[data-theme='dark']) {
+		:global {
+			@include dark-screenshot;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme])) {
+			:global {
+				@include dark-screenshot;
+			}
+		}
+	}
+
 	// The rendered Markdown.
 	.prose :global {
 		overflow-wrap: break-word;
@@ -395,6 +420,37 @@
 			&:hover {
 				border-color: var(--color-primary);
 				color: var(--color-text);
+			}
+		}
+
+		.screenshot {
+			margin-block: var(--space-6);
+
+			a {
+				display: block;
+				inline-size: fit-content;
+				border-radius: var(--radius-md);
+				cursor: zoom-in;
+				@include focus-ring;
+			}
+
+			// The dark theme swaps these two, above.
+			a.dark {
+				display: none;
+			}
+
+			img {
+				display: block;
+				max-inline-size: 100%;
+				block-size: auto;
+				border: 1px solid var(--color-border);
+				border-radius: var(--radius-md);
+			}
+
+			figcaption {
+				margin-block-start: var(--space-2);
+				color: var(--color-text-secondary);
+				font-size: var(--font-size-small);
 			}
 		}
 

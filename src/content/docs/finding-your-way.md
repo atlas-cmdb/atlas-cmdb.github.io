@@ -19,11 +19,15 @@ keywords: navigation dashboard widgets search shortcut shift switch organisation
 
 A badge shows **Read-only access** or **Can edit some categories** when you can't change everything.
 
+![The Overview page with the sidebar on the left and the top bar above](docs-overview "The parts of the screen: switch organisation (1), search (2), notifications (3), new view (4), import assets and add a category (5), and arrange your widgets (6).")
+
 ## Search for an asset
 
 Choose the magnifier in the top bar, or press **Shift** twice quickly. Use the arrow keys and **Enter** to open a result.
 
 Search looks in names, descriptions, field values, IDs and category names. It returns assets only: find a category in the sidebar. Deleted assets, and assets in inactive categories, are left out.
+
+![The search window with four results for the word portal](docs-search "Results show the category, criticality and state of each asset.")
 
 ## Switch organisation
 

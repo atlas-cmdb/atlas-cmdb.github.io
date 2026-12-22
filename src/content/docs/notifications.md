@@ -12,13 +12,15 @@ The bell in the top bar opens your notifications for this organisation. Under **
 - **Email** can be one message per notification or one daily digest, sent at midnight UTC.
 - **Browser push** needs **Enable this browser** on every device you want it on.
 
-E-mail and push only appear if the administrator of your Atlas has [set them up](/docs/configuration/#e-mail-and-push).
+E-mail and push only appear if the administrator of your Atlas has set them up.
 
 ## Set up rules
 
 Rules decide who hears about what. A Manager finds them in **Settings → Details → Notification rules**.
 
 The starter rules cover the usual cases, such as "An important asset I own is affected by an outage". They are **off** until you enable them.
+
+![The Notification rules page with the starter rules, all off](docs-notification-rules "Choose **Enable** next to a starter rule.")
 
 To write your own, choose **Create a rule**:
 

@@ -22,6 +22,8 @@ You need the Manager role, and a machine in the network with the [Atlas agent](h
 atlas-agent run
 ```
 
+![The Agents tab in the settings](docs-agents "The **Agents** tab (1), **Register agent** (2) and **Add credential** (3).")
+
 The agent now shows as **Online**.
 
 ## Credentials for devices

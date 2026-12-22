@@ -32,4 +32,3 @@ The [glossary](/docs/glossary/) has the full list.
 
 - **You use Atlas:** follow the [quick start](/docs/quick-start/).
 - **You manage an organisation:** read [roles and permissions](/docs/roles-and-access/).
-- **You run the server:** go to [installation](/docs/installation/).

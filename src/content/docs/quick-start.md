@@ -13,12 +13,16 @@ You need the Editor or Manager role in an organisation. If you only see informat
 3. Choose **Add Category**.
 4. Open the category, then **⋮ → Settings → Fields**, and use **Add field** for what you want to record, such as a serial number.
 
+![The page of the category Server, with its menu open](docs-category-menu "Choose **⋮** (1) and then **Settings** (2) on the page of a category.")
+
 > [!TIP]
 > A Manager can add a ready-made set instead: **Services → Add starter categories** creates Business Service, Application Service, Application, Server, Database and Network.
 
 ## 2. Add your assets
 
 For a few assets, open the category and choose **Add Asset**. The name is the only fixed field you must fill in; the category can require more.
+
+![The category Server with its assets as cards](docs-category "A category: filter and save as a view (1), list or cards (2), menu (3) and **Add Asset** (4).")
 
 For a longer list, [import a spreadsheet](/docs/importing/).
 

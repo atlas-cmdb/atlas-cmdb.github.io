@@ -13,6 +13,8 @@ You need the Manager role.
 1. Go to **Settings → Details → Teams** and choose **Create team**.
 2. Add members. Make someone **Lead** if they should approve [change records](/docs/changes/) for the team's important assets and manage its shared views.
 
+![The Teams page with the team Platform opened](docs-teams "Open a team to add members and choose who leads it.")
+
 Before you remove a team, give its assets another owner.
 
 ## Use groups from your identity provider

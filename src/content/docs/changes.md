@@ -6,6 +6,8 @@ keywords: change management approval request rfc draft approve reject plan freez
 
 A change record describes a planned change, who approved it and what it touched. Find them under **Maintain → Change records**.
 
+![The Change records page with three records](docs-changes "**Change records** in the sidebar (1), **Plan a freeze** (2) and **New change record** (3).")
+
 ## From draft to closed
 
 | Status | What happens next |
@@ -17,6 +19,8 @@ A change record describes a planned change, who approved it and what it touched.
 | **Rejected** | **Return to draft** or close it |
 
 Managers can approve. So can the lead of a team that owns a High or Critical asset in the change. The details can only be edited while the record is a draft.
+
+![An approved change record with the assets it affects](docs-change "An approved record. **Affected assets** shows what the planned window does to each asset.")
 
 ## Create one
 

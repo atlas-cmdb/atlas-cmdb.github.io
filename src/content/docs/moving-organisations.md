@@ -18,7 +18,7 @@ Both are in **Settings → Details**, for Managers.
 The file can be up to 20 MB. Files attached to assets and personal events aren't in it.
 
 > [!NOTE]
-> The workbook is useful for working on your data, but it isn't a full backup. The person who runs your Atlas should [back up the server](/docs/installation/#backup).
+> The workbook is useful for working on your data, but it isn't a full backup. The person who runs your Atlas should back up the server.
 
 ## Copy from another Atlas
 

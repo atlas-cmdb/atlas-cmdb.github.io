@@ -13,6 +13,8 @@ keywords: score findings completeness correctness compliance freshness rules att
 | **Compliance** | Relations, redundancy, classification, overdue confirmations and your own rules |
 | **Freshness** | Someone confirmed the asset, or a source reported it, recently enough: 90 days unless the category says otherwise |
 
+![The Data quality page with scores per category and per team](docs-quality "**Data quality** in the sidebar (1), **My attestations** (2) and **Custom rules** (3).")
+
 ## Work through the findings
 
 **Active findings** lists what needs attention. Open the asset and fix the cause; the finding then goes away. If the situation is fine as it is, an Editor can choose **Dismiss** and write why. That hides it for the whole organisation.

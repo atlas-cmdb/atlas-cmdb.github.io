@@ -28,7 +28,7 @@ They need to sign in to Atlas once before you can find them under **Add member**
 
 ## The calendar is missing
 
-The administrator needs to [switch it on](/docs/configuration/#features).
+The administrator needs to switch it on.
 
 ## My import has errors
 
@@ -49,7 +49,3 @@ Yes, in the browser. If your browser supports it, **Install Atlas** in the top b
 ## How do I switch to dark mode?
 
 Open your profile menu and choose the theme button. It switches between light, dark and automatic.
-
-## The first setup doesn't accept my token
-
-The token only works while exactly one person has ever signed in and there is no organisation yet. It must be at least 24 characters long. See [finish the setup](/docs/installation/#4-finish-the-setup).

@@ -54,6 +54,21 @@ keywords: other words people search for, not shown
 Start headings at `##`. `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]` make a coloured block.
 ```
 
+A screenshot goes on a line of its own, with a description for people who can't see it and a caption:
+
+```md
+![The Members tab with five members](docs-members "The **Members** tab (1) and **Add member** (2).")
+```
+
+That shows `static/screenshots/docs-members-light.webp` or `-dark.webp`, whichever fits the theme, so
+make both. Take them in a window 1280 px wide at 1.25 device pixels per pixel, use made-up data only
+(the site uses "Harbour Hosting"), and convert them with `cwebp -q 82`. The build fails when one is
+missing.
+
+`src/content/docs-later/` holds pages that are written but not published yet: the section "Installing
+and running". To publish one, move it to `src/content/docs/` and its screenshots to
+`static/screenshots/`, and add it to the structure.
+
 Pages are rendered at build time (`src/lib/server/docs.ts`). The build also writes the search index,
 `/docs/search.json`; searching happens in the browser. The build fails on a page that is missing from
 the structure, and on a link to a page or heading that does not exist.

@@ -10,6 +10,8 @@ keywords: dependencies depends on hosted on part of diagram graph redundancy gro
 2. Choose **Add relation** and search for the other asset.
 3. Pick a type and choose **Add Relation**.
 
+![The Relations tab of the server db-01, with the services it supports and the diagram](docs-relations "The **Relations** tab (1), the switch to the impact (2) and **Add relation** (3).")
+
 A relation has a direction: *this asset* depends on *the other one*.
 
 | Type | Use it when | If the other asset fails |
@@ -29,6 +31,8 @@ Under **Diagram and impact**, choose a view:
 - **Relations** shows the assets around this one, up to 4 steps away.
 - **If it goes down** shows everything an outage would affect.
 - **If it goes into maintenance** does the same for planned work.
+
+![An impact diagram: a network switch goes down and takes servers, databases, applications and services with it](docs-impact "What goes down with one network switch. The server db-01 is only at risk, because it is connected to a second switch.")
 
 The impact views list each affected asset with the reason under **Why**, and the owners to tell under **To notify**. Use **Planned work** to count maintenance that is already scheduled: right now, or in the next 7 or 30 days.
 

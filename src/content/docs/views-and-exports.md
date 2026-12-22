@@ -12,6 +12,8 @@ keywords: filter report saved search excel csv download schedule email json shar
 4. Choose **Show results** to check the list.
 5. Enter a name, choose who can see it, and choose **Save view**.
 
+![The filter of a view with two conditions and a list of columns to tick](docs-view "A filter for important production assets, with the columns to show below it.")
+
 A condition can look at an asset's own data, category, relations, tags, custom fields, quality findings, or whether it changed in the last days. Match **all conditions** or **any condition**. For combinations of both, use **Edit as JSON**.
 
 Sensitive fields can't be used in a filter or shown as a column.
@@ -29,6 +31,8 @@ People only see the assets they have access to, so the same view can show fewer 
 ## Download
 
 Use **Download Excel** or **Download CSV**, for up to 20,000 assets. With more, narrow the filter first.
+
+![A saved view with its buttons above the list](docs-view-actions "A saved view: change the filter (1), download (2), send on a schedule (3) and edit all assets (4).")
 
 ## Send it on a schedule
 

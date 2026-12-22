@@ -9,7 +9,7 @@
 
 	let { children, data }: LayoutProps = $props();
 
-	const POPULAR = ['quick-start', 'importing', 'roles-and-access', 'installation'];
+	const POPULAR = ['quick-start', 'importing', 'roles-and-access', 'extensions'];
 
 	const pages = $derived(data.groups.flatMap((group) => group.pages));
 	const suggestions = $derived(pages.filter(({ slug }) => POPULAR.includes(slug)));

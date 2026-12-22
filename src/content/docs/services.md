@@ -25,7 +25,11 @@ Add relations from the top down:
 
 **Services** lists them with the worst state first. A service's own page shows what causes its state, what it depends on, its owners, planned work for the next 30 days, change records and quality findings.
 
+![The Services page with business services and application services](docs-services "All services, with the **Availability report** (1) and **Add service** (2).")
+
 Atlas uses the worst state that reaches the service. [Redundancy groups](/docs/relations-and-impact/#redundancy-groups) count: if one of two databases is down and one is enough, the service stays up.
+
+![The page of the service Customer portal with planned maintenance](docs-service "The page of one service, with the maintenance that will affect it.")
 
 To go the other way, **Supports services** on an asset's *Relations* tab names the services that suffer when it fails.
 

@@ -13,6 +13,8 @@ Both need the Editor or Manager role for the whole organisation.
 3. Choose **Preview** to see what changes.
 4. Add a reason if you like, and confirm.
 
+![A view with three servers ticked](docs-bulk "Tick the assets (1), then choose **Edit 3 selected** (2). This is a view; a category works the same way.")
+
 You can change the state, critical data, owner, team, tags and most custom fields. Sensitive fields, files and fields with several values are left out. The limit is 200 ticked assets, or 1,000 through a view.
 
 ### Undo a bulk edit

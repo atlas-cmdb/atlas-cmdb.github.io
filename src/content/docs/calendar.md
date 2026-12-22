@@ -4,9 +4,11 @@ description: Plan work on your assets, and get a warning when it clashes.
 keywords: event schedule maintenance window outage freeze recurring repeat conflict overlap planning
 ---
 
-The calendar shows events, notes and dates recorded on assets. If you don't see **Calendar** in the sidebar, the administrator of your Atlas hasn't [switched it on](/docs/configuration/#features).
+The calendar shows events, notes and dates recorded on assets. If you don't see **Calendar** in the sidebar, the administrator of your Atlas hasn't switched it on.
 
 Switch between **Month**, **Week**, **List** and **Timeline**. A phone starts with the list.
+
+![The calendar for one month with maintenance windows](docs-calendar "Choose how to show the calendar (1) or add an event (2).")
 
 ## Plan an event
 
@@ -21,6 +23,8 @@ You need the Editor role.
 4. Choose who sees it: **Personal** or **Organization**.
 5. Under **Attach assets**, link the assets it is about.
 6. Choose **Create event**.
+
+![The Add event window with title, kind, visibility and repeat](docs-new-event "The window for a new event. **Kind** decides whether linked assets count as down.")
 
 For a repeating event, Atlas asks whether you want to edit one occurrence or the whole series.
 
