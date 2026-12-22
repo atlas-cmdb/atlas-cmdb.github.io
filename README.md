@@ -39,6 +39,14 @@ Components use `<style lang="scss">` with `@use 'mixins' as *;` (`src/lib/styles
 path) and only the custom properties from `base/_tokens.scss`, so a theme change is a change in
 `_config.scss`. Fonts: Poppins, as in Atlas.
 
+## Link previews
+
+Every page uses `src/lib/components/Seo.svelte` once, for its title, description, address and what
+apps show when someone shares the link (Open Graph). The images are `static/og/site.png` and
+`docs.png`, made from `og/card.html`. To make them again, open `og/card.html#site` and `og/card.html#docs`
+in Chrome or Edge, set the device toolbar to 1200x630 at a pixel ratio of 1, and choose *Capture
+screenshot* in its menu.
+
 ## Documentation
 
 <https://atlas-cmdb.com/docs/> comes from `src/content/docs/<page>.md`. To add a page, create the

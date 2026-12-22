@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import SearchButton from '#lib/components/docs/SearchButton.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import type { PageProps } from './$types';
@@ -6,14 +7,13 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Documentation · Atlas CMDB</title>
-	<meta
-		name="description"
-		content="How Atlas works: build your inventory, see what depends on what, plan changes, connect your tools and run Atlas yourself."
-	/>
-	<link rel="canonical" href="https://atlas-cmdb.com/docs/" />
-</svelte:head>
+<Seo
+	title="Documentation · Atlas CMDB"
+	heading="How Atlas works"
+	description="How Atlas works: build your inventory, see what depends on what, plan changes and connect your tools."
+	path="/docs/"
+	image="docs"
+/>
 
 <header>
 	<h1>How Atlas works</h1>

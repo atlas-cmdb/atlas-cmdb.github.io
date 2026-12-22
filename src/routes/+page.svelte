@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import Button from '#lib/components/actions/Button.svelte';
 	import Card from '#lib/components/display/Card.svelte';
 	import CardGrid from '#lib/components/display/CardGrid.svelte';
@@ -158,13 +159,12 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Atlas CMDB: know what you run, where it runs</title>
-	<meta
-		name="description"
-		content="Atlas, available soon, brings your assets, racks and services together in one place, shows what depends on what, and connects the tools your team already uses."
-	/>
-</svelte:head>
+<Seo
+	title="Atlas CMDB: know what you run, where it runs"
+	heading="Know what you run, where it runs"
+	description="Atlas, available soon, brings your assets, racks and services together in one place, shows what depends on what, and connects the tools your team already uses."
+	path="/"
+/>
 
 <Hero
 	status="Available soon"

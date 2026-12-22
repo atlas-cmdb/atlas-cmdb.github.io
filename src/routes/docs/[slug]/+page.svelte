@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import { links } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -41,11 +42,14 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{doc.title} · Atlas docs</title>
-	<meta name="description" content={doc.description} />
-	<link rel="canonical" href="https://atlas-cmdb.com{doc.href}" />
-</svelte:head>
+<Seo
+	title="{doc.title} · Atlas docs"
+	heading={doc.title}
+	description={doc.description}
+	path={doc.href}
+	image="docs"
+	type="article"
+/>
 
 {#snippet contents()}
 	<ul>

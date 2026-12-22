@@ -1,5 +1,8 @@
 // URLs and navigation of the site, defined once for the navbar, the pages and the footer.
 
+/** Where the site lives, for addresses that must be complete: canonical links and link previews. */
+export const origin = 'https://atlas-cmdb.com';
+
 /** The company behind Atlas. */
 export const company = {
 	name: 'ProjectSource V.o.F.',
