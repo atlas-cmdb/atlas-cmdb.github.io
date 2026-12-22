@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import Brand from '../branding/Brand.svelte';
 	import ThemeToggle from '../actions/ThemeToggle.svelte';
 	import Icon from '../icons/Icon.svelte';
@@ -14,6 +15,10 @@
 	/** The menu on small screens; on wide screens the links are always shown. */
 	let open = $state(false);
 	let scrolled = $state(false);
+
+	/** Links to a section of the home page are never current; the docs are, on all their pages. */
+	const isCurrent = (item: NavItem) =>
+		!item.href.includes('#') && page.url.pathname.startsWith(item.href);
 
 	afterNavigate(() => (open = false));
 </script>
@@ -33,7 +38,11 @@
 			<ul>
 				{#each items as item (item.href)}
 					<li>
-						<a href={item.href} onclick={() => (open = false)}>
+						<a
+							href={item.href}
+							aria-current={isCurrent(item) ? 'true' : undefined}
+							onclick={() => (open = false)}
+						>
 							{item.label}
 							{#if item.external}<Icon icon="arrow-up-right" size="0.8em" />{/if}
 						</a>
@@ -125,6 +134,10 @@
 			background: var(--color-primary-soft);
 			color: var(--color-text);
 		}
+	}
+
+	nav a[aria-current] {
+		color: var(--color-primary-strong);
 	}
 
 	.github {

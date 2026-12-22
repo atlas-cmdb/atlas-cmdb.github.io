@@ -29,12 +29,34 @@ src/lib/components/
   actions/    Button
   branding/   Brand (the Atlas mark in currentColor)
   icons/      Icon (Bootstrap Icons inlined as SVG; add names to icons.ts)
-src/routes/   +layout.svelte (shell), +page.svelte (home)
+  docs/       the sidebar and the search of /docs
+src/content/docs/  the documentation, one Markdown file per page
+src/lib/docs/      its order (structure.ts) and the search
+src/routes/   +layout.svelte (shell), +page.svelte (home), docs/
 ```
 
 Components use `<style lang="scss">` with `@use 'mixins' as *;` (`src/lib/styles` is a Sass load
 path) and only the custom properties from `base/_tokens.scss`, so a theme change is a change in
 `_config.scss`. Fonts: Poppins, as in Atlas.
+
+## Documentation
+
+<https://atlas-cmdb.com/docs/> comes from `src/content/docs/<page>.md`. To add a page, create the
+file and put its name in `src/lib/docs/structure.ts`, which sets the order of the sidebar.
+
+```md
+---
+title: Shown in the sidebar and as the heading
+description: One line, shown under the title and in search
+keywords: other words people search for, not shown
+---
+
+Start headings at `##`. `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]` make a coloured block.
+```
+
+Pages are rendered at build time (`src/lib/server/docs.ts`). The build also writes the search index,
+`/docs/search.json`; searching happens in the browser. The build fails on a page that is missing from
+the structure, and on a link to a page or heading that does not exist.
 
 ```sh
 npm install

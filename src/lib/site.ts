@@ -10,6 +10,7 @@ export const links = {
 	registry: 'https://registry.atlas-cmdb.com/',
 	deviceLibrary: 'https://registry.atlas-cmdb.com/device-templates/',
 	github: 'https://github.com/atlas-cmdb',
+	website: 'https://github.com/atlas-cmdb/atlas-cmdb.github.io',
 	extensionSdk: 'https://github.com/atlas-cmdb/extension-sdk',
 	extensions: 'https://github.com/atlas-cmdb/extensions',
 	agent: 'https://github.com/atlas-cmdb/agent',
@@ -28,5 +29,6 @@ export const navigation: NavItem[] = [
 	{ label: 'Inventory', href: '/#assets' },
 	{ label: 'Data centres', href: '/#datacenter' },
 	{ label: 'Integrations', href: '/#integrations' },
-	{ label: 'Security', href: '/#security' }
+	{ label: 'Security', href: '/#security' },
+	{ label: 'Docs', href: '/docs/' }
 ];
