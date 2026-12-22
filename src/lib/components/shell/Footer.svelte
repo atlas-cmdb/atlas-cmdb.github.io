@@ -7,6 +7,7 @@
 		{
 			title: 'Atlas',
 			items: [
+				{ label: 'Documentation', href: '/docs/' },
 				{ label: 'Extension registry', href: links.registry },
 				{ label: 'Device library', href: links.deviceLibrary }
 			]

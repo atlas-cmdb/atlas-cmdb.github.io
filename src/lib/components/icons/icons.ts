@@ -1,5 +1,6 @@
 // Bootstrap Icons (the set Atlas and client-lib use), inlined as SVG. Only the icons listed here end
 // up in the build: add an import to use another one.
+import arrowLeft from 'bootstrap-icons/icons/arrow-left.svg?raw';
 import arrowRight from 'bootstrap-icons/icons/arrow-right.svg?raw';
 import arrowUpRight from 'bootstrap-icons/icons/arrow-up-right.svg?raw';
 import boxSeam from 'bootstrap-icons/icons/box-seam.svg?raw';
@@ -8,6 +9,7 @@ import broadcast from 'bootstrap-icons/icons/broadcast.svg?raw';
 import building from 'bootstrap-icons/icons/building.svg?raw';
 import calendarCheck from 'bootstrap-icons/icons/calendar-check.svg?raw';
 import check2 from 'bootstrap-icons/icons/check2.svg?raw';
+import chevronDown from 'bootstrap-icons/icons/chevron-down.svg?raw';
 import clipboardCheck from 'bootstrap-icons/icons/clipboard-check.svg?raw';
 import clockHistory from 'bootstrap-icons/icons/clock-history.svg?raw';
 import cloudArrowDown from 'bootstrap-icons/icons/cloud-arrow-down.svg?raw';
@@ -35,6 +37,7 @@ import sun from 'bootstrap-icons/icons/sun.svg?raw';
 import xLg from 'bootstrap-icons/icons/x-lg.svg?raw';
 
 export const icons = {
+	'arrow-left': arrowLeft,
 	'arrow-right': arrowRight,
 	'arrow-up-right': arrowUpRight,
 	'box-seam': boxSeam,
@@ -43,6 +46,7 @@ export const icons = {
 	building,
 	'calendar-check': calendarCheck,
 	check2,
+	'chevron-down': chevronDown,
 	'clipboard-check': clipboardCheck,
 	'clock-history': clockHistory,
 	'cloud-arrow-down': cloudArrowDown,
